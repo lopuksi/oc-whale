@@ -5,7 +5,7 @@
 `resources/web-dist/index.html` 末尾、`</body>` 之前加一行：
 
 ```html
-    <script src="/oc-whale/whale.js" data-oc-whale="1"></script>
+    <script src="/oc-whale/whale.js?v=1.6.15" data-oc-whale="1"></script>
 ```
 
 `data-oc-whale="1"` 是幂等标记：`apply.ps1` 用它判断是否已注入，`restore.ps1` 用它判断是否已还原。

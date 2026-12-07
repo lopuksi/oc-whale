@@ -37,7 +37,10 @@ if ([string]::IsNullOrWhiteSpace($Repo)) {
 
 $Marker = 'data-oc-whale="1"'
 $TaskName = 'OpenChamberWhaleSidecar'
-$Snippet = '    <script src="/oc-whale/whale.js" data-oc-whale="1"></script>'
+$version = ''
+try { $version = (Get-Content -LiteralPath (Join-Path $Repo 'VERSION') -Raw).Trim() } catch {}
+$vq = if ($version) { '?v=' + $version } else { '' }
+$Snippet = '    <script src="/oc-whale/whale.js' + $vq + '" data-oc-whale="1"></script>'
 
 function Write-Step([string]$Text) { Write-Host "==> $Text" -ForegroundColor Cyan }
 function Write-Ok([string]$Text) { Write-Host "    $Text" -ForegroundColor Green }
@@ -170,6 +173,16 @@ if (-not $alreadyInjected) {
   }
 } else {
   Write-Ok "script tag already present"
+}
+
+# ---- 4.5 强制刷新脚本缓存键 ----
+if (-not $DryRun) {
+  $current = [System.IO.File]::ReadAllText($index)
+  $updated = [regex]::Replace($current, 'src="/oc-whale/whale\.js[^"]*"', 'src="/oc-whale/whale.js' + $vq + '"')
+  if ($updated -ne $current) {
+    [System.IO.File]::WriteAllText($index, $updated, (New-Object System.Text.UTF8Encoding($false)))
+    Write-Ok "refreshed script cache key: $vq"
+  }
 }
 
 # ---- 5. sidecar ----
