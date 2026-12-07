@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 import { peakState, beijingDay, fmtCny, HOLIDAY_VALLEY } from './lib/pricing.mjs';
 import { usageSummary, sessionInfo, latestTurn, activeSession, dbStatus, resetConnection } from './lib/store.mjs';
+import { kimiQuota } from './lib/kimi.mjs';
 import { getBalance, keyStatus, loadPersisted, balanceStatus, redact } from './lib/balance.mjs';
 import { getPending, pendingStatus } from './lib/pending.mjs';
 import { getVendors, readVendors, writeVendors, vendorsStatus, VENDOR_TEMPLATES } from './lib/vendors.mjs';
@@ -221,6 +222,10 @@ const server = http.createServer(async (req, res) => {
         const id = url.searchParams.get('id');
         const model = url.searchParams.get('model') || '';
         return send(res, 200, latestTurn(DATA_DIR, id, model), origin);
+      }
+
+      if (path === '/kimi/quota') {
+        return kimiQuota(DATA_DIR).then((r) => send(res, 200, r, origin)).catch((err) => send(res, 500, { ok: false, error: String(err && err.message) }, origin));
       }
 
       if (path === '/config') {

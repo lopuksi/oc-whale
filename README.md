@@ -157,6 +157,29 @@ Desktop / Web ── 同一份 web-dist，同一套补丁
 
 ---
 
+## 可选：Kimi Coding 配额
+
+开放平台（`moonshot_ai`，按量付费）只有余额接口；Kimi Coding Plan 额外支持配额窗口：
+
+```text
+GET https://api.kimi.com/coding/v1/usages      （国内）
+GET https://api.kimi.ai/coding/v1/usages       （国际）
+```
+
+sidecar 提供只读接口：
+
+```text
+GET http://127.0.0.1:47831/kimi/quota
+→ { ok, configured, windows: [{ label, limit, used, remaining, usedPercent, resetAt }] }
+```
+
+key 来源（不落盘、不写日志）：
+
+- 环境变量 `KIMI_CODING_KEY`；
+- 或 `opencode.db` credential 的 `kimi` / `kimi-for-coding` / `kimi-code-plan-cn` / `kimi-code-plan-global`。
+
+没有 Coding key 时返回 `configured: false`，不影响现有余额/Token 功能。
+
 ## 配置
 
 | 文件 | 作用 |

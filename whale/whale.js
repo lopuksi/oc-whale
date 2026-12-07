@@ -1305,7 +1305,7 @@ migrateOpts();
 
     var meta = document.createElement('div');
     meta.className = 'ocw-menu-foot';
-    meta.textContent = 'v1.6.16 · ' + (D.balance && D.balance.ok ? '已连接' : '未连接') + ' sidecar';
+    meta.textContent = 'v1.6.17 · ' + (D.balance && D.balance.ok ? '已连接' : '未连接') + ' sidecar';
     menu.appendChild(meta);
   }
 
@@ -2259,6 +2259,6 @@ migrateOpts();
     demoTurn: function () {
       showTurn({ id: 'demo', cost: 0.0138748, model: 'deepseek-flash', tokens: { input: 213, cacheRead: 92288, output: 1776, reasoning: 1178 } });
     },
-    version: '1.6.16',
+    version: '1.6.17',
   };
 })();

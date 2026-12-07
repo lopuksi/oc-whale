@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.6.17 — 2026-12-07
+
+- 新增可选 Kimi Coding Plan 配额接口 `GET /kimi/quota`（`KIMI_CODING_KEY` 或 OpenCode 凭据），
+  无 key 时 `configured: false`，不影响余额/Token 逻辑。
+
 ## 1.6.16 — 2026-12-07
 
 - 「在单独窗口中打开面板」按钮层级抬到鲸鱼之上，避免被遮挡。
