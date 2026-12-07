@@ -454,3 +454,12 @@ button[aria-label="在单独窗口中打开面板"] {
   position: relative;
   z-index: 2147483100;
 }
+
+/* 手机竖屏默认不显示鲸鱼，避免遮挡窄屏聊天 */
+@media (max-width: 640px) and (orientation: portrait) {
+  .ocw-root,
+  .ocw-menu,
+  .ocw-panel {
+    display: none !important;
+  }
+}
