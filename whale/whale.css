@@ -254,6 +254,19 @@ html .ocw-pop svg {
 .ocw-menu-sep { height: 1px; margin: 4px 2px; background: var(--ocw-menu-border); opacity: 0.5; }
 
 /* ---- 用量记录面板 ---- */
+.ocw-panel,
+.ocw-menu {
+  --ocw-menu-bg: rgba(255, 255, 255, 0.94);
+  --ocw-menu-ink: #203170;
+  --ocw-menu-border: rgba(32, 49, 112, 0.35);
+}
+html.dark .ocw-panel,
+html.dark .ocw-menu {
+  --ocw-menu-bg: rgba(27, 35, 56, 0.96);
+  --ocw-menu-ink: #dbe4ff;
+  --ocw-menu-border: rgba(125, 147, 201, 0.4);
+}
+
 .ocw-panel {
   position: fixed;
   width: 320px;
@@ -469,13 +482,28 @@ button[aria-label="在单独窗口中打开面板"] {
 /* 设置面板：标题与关闭按钮冻结在顶部 */
 .ocw-panel-scroll .ocw-panel-head {
   position: sticky;
-  top: 0;
+  top: -12px;
   z-index: 3;
-  margin: -12px -14px 8px;
-  padding: 12px 14px 8px;
-  background: #ffffff;
+  margin: -12px -14px 0;
+  padding: 12px 14px 10px;
+  background: rgba(255, 255, 255, 0.97);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
   border-radius: 12px 12px 0 0;
 }
 html.dark .ocw-panel-scroll .ocw-panel-head {
-  background: #1b2338;
+  background: rgba(27, 35, 56, 0.97);
+}
+html.dark .ocw-panel-scroll .ocw-panel-head::after {
+  background: linear-gradient(to bottom, rgba(27, 35, 56, 0.97), transparent);
+}
+.ocw-panel-scroll .ocw-panel-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -12px;
+  height: 12px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.97), transparent);
 }
