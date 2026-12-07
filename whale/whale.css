@@ -448,3 +448,9 @@ body.ocw-whale-hidden .ocw-menu,
 body.ocw-whale-hidden .ocw-panel {
   display: none !important;
 }
+
+/* 单独窗口按钮也抬到鲸鱼之上 */
+button[aria-label="在单独窗口中打开面板"] {
+  position: relative;
+  z-index: 2147483100;
+}

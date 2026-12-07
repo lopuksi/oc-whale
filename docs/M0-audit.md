@@ -2,6 +2,9 @@
 
 > **历史归档**：本文写于 2026-11-22，针对 OpenChamber 2.7.2 / 2.8.0。
 > 当前补丁点、功能与已知问题以 [README](../README.md) 和 [CHANGELOG](../CHANGELOG.md) 为准。
+>
+> **2026-12-07 复核**：当前 OpenChamber 2.8.x、oc-whale 1.6.16；新增统计面板 60s 刷新补丁、
+> 侧栏面板「小鲸鱼」开关、网页版登录后补拉、单独窗口按钮层级等，详见 README/CHANGELOG。
 
 审计时间：2026-11-22（Asia/Shanghai）
 本机：Windows，OpenChamber **2.7.2**（`resources/app.asar` 41,332,055 B），最新发布 **2.8.0**
