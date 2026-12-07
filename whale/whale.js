@@ -23,7 +23,15 @@
     } catch (err) {}
     return '/oc-whale/';
   })();
-  var API = 'http://127.0.0.1:47831';
+  var API = (function () {
+    try {
+      var override = localStorage.getItem('ocw.apiBase');
+      if (override) return String(override).replace(/\/$/, '');
+    } catch (err) {}
+    // HTTPS 网页版：默认走同源 /ocw/ 反代，避免 mixed content 和客户端 127.0.0.1
+    if (location.protocol === 'https:') return location.origin + '/ocw';
+    return 'http://127.0.0.1:47831';
+  })();
 
   var SQUISH = 'scaleY(0.88) scaleX(1.05)';
   var PRESS_TAP_MS = 32;
@@ -1305,7 +1313,7 @@ migrateOpts();
 
     var meta = document.createElement('div');
     meta.className = 'ocw-menu-foot';
-    meta.textContent = 'v1.6.17 · ' + (D.balance && D.balance.ok ? '已连接' : '未连接') + ' sidecar';
+    meta.textContent = 'v1.6.18 · ' + (D.balance && D.balance.ok ? '已连接' : '未连接') + ' sidecar';
     menu.appendChild(meta);
   }
 
@@ -2259,6 +2267,6 @@ migrateOpts();
     demoTurn: function () {
       showTurn({ id: 'demo', cost: 0.0138748, model: 'deepseek-flash', tokens: { input: 213, cacheRead: 92288, output: 1776, reasoning: 1178 } });
     },
-    version: '1.6.17',
+    version: '1.6.18',
   };
 })();

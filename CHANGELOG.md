@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 1.6.18 — 2026-12-07
+
+- HTTPS 网页版默认走同源 `/ocw/` 反向代理访问 sidecar，避免 mixed content 与客户端 127.0.0.1 不可达；
+  可用 `localStorage.ocw.apiBase` 覆盖。
+
 ## 1.6.17 — 2026-12-07
 
 - 新增可选 Kimi Coding Plan 配额接口 `GET /kimi/quota`（`KIMI_CODING_KEY` 或 OpenCode 凭据），

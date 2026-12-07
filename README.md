@@ -207,6 +207,27 @@ oc-whale/
 
 ---
 
+## HTTPS / 远程访问
+
+HTTP 本地访问直接用 `http://127.0.0.1:47831`。通过 HTTPS 域名访问时，浏览器会拦截 http sidecar，
+且客户端自己的 `127.0.0.1` 不是服务器，所以需要在同域加一条反向代理：
+
+```nginx
+location /ocw/ {
+    proxy_pass http://127.0.0.1:47831/;
+    proxy_set_header Host 127.0.0.1:47831;
+}
+```
+
+whale 在 HTTPS 页面会自动把 API 基址设为 `location.origin + "/ocw"`。
+如果代理路径不同，可在控制台设置：
+
+```js
+localStorage.setItem('ocw.apiBase', 'https://your-host/your-path');
+```
+
+注意 `Host` 必须改写成 `127.0.0.1:47831`，sidecar 只接受本机 Host。
+
 ## 已知问题与限制
 
 - **仅 Windows**：安装/回滚依赖 PowerShell 与登录计划任务。
