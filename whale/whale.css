@@ -33,6 +33,7 @@ html [class*='ocw-'] * {
   --ocw-hint: #9fb0d9;
   --ocw-shadow: rgba(15, 25, 60, 0.18);
   --ocw-menu-bg: rgba(255, 255, 255, 0.94);
+  --ocw-menu-solid: #ffffff;
   --ocw-menu-ink: #203170;
   --ocw-menu-border: rgba(32, 49, 112, 0.35);
 }
@@ -43,6 +44,7 @@ html [class*='ocw-'] * {
   --ocw-hint: #8fa3cf;
   --ocw-shadow: rgba(0, 0, 0, 0.5);
   --ocw-menu-bg: rgba(27, 35, 56, 0.96);
+  --ocw-menu-solid: #1b2338;
   --ocw-menu-ink: #dbe4ff;
   --ocw-menu-border: rgba(125, 147, 201, 0.4);
 }
@@ -462,4 +464,18 @@ button[aria-label="在单独窗口中打开面板"] {
   .ocw-panel {
     display: none !important;
   }
+}
+
+/* 设置面板：标题与关闭按钮冻结在顶部 */
+.ocw-panel-scroll .ocw-panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: -12px -14px 8px;
+  padding: 12px 14px 8px;
+  background: #ffffff;
+  border-radius: 12px 12px 0 0;
+}
+html.dark .ocw-panel-scroll .ocw-panel-head {
+  background: #1b2338;
 }
