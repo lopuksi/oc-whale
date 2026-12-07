@@ -1,0 +1,9 @@
+--- a/resources/web-dist/index.html
++++ b/resources/web-dist/index.html
+@@ -631,5 +631,6 @@
+       }
+     </script>
+ 
++  <script src="/oc-whale/whale.js" data-oc-whale="1"></script>
+   </body>
+ </html>

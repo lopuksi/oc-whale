@@ -1,0 +1,30 @@
+{
+  "vendors": [
+    {
+      "id": "moonshot",
+      "name": "Kimi / Moonshot（CN）",
+      "currency": "CNY",
+      "keyEnv": "MOONSHOT_API_KEY",
+      "credential": "moonshot_ai",
+      "url": "https://api.moonshot.cn/v1/users/me/balance",
+      "balance": { "remaining": "data.available_balance" }
+    },
+    {
+      "id": "qwen",
+      "name": "Qwen（阿里云百炼）",
+      "currency": "CNY",
+      "keyEnv": "DASHSCOPE_API_KEY",
+      "credential": "ali_api",
+      "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+      "probe": true
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "currency": "USD",
+      "keyEnv": "OPENROUTER_API_KEY",
+      "url": "https://openrouter.ai/api/v1/credits",
+      "balance": { "total": "data.total_credits", "used": "data.total_usage" }
+    }
+  ]
+}

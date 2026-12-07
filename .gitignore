@@ -1,0 +1,17 @@
+# 运行时数据（sidecar 自动生成，含机器相关路径与缓存，不入库）
+data/
+
+# 应用补丁时生成的原件备份与清单（每台机器不同，不入库）
+backups/
+
+# 依赖 / 日志 / 编辑器
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# apply.ps1 生成的启动器（内含本机绝对路径）
+scripts/start-sidecar.vbs
+
+# 本地留档产物
+dist/
