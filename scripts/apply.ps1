@@ -133,7 +133,7 @@ if (Test-Path -LiteralPath $assetsDir) {
   $patchedCount = 0
   foreach ($f in $usageFiles) {
     $txt = [System.IO.File]::ReadAllText($f.FullName)
-    $pat = '\(\s*o==="1d"\s*,\s*([A-Za-z_$][\w$]*)\s*\)'
+    $pat = '\(\s*[A-Za-z_$][\w$]*\s*===\s*"1d"\s*,\s*([A-Za-z_$][\w$]*)\s*\)'
     if ($txt -match '\(!0,[A-Za-z_$][\w$]*\)') { Write-Ok "already patched: $($f.Name)"; continue }
     if ($txt -notmatch $pat) { Write-Warn2 "usage refresh pattern not found in $($f.Name)"; continue }
     $bak = $f.FullName + '.bak-ocw-usage-refresh'
